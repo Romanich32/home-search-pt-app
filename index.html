@@ -155,8 +155,9 @@ textarea{padding:10px 12px;width:100%;min-height:80px;resize:vertical}
 .ai{background:var(--blueBg);border-radius:14px;padding:12px 14px;font-size:14px}
 .ai ul{margin:4px 0 8px;padding-left:18px}
 .tabbar{display:none}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:30;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;background:var(--ink);color:var(--bg);border-radius:14px;max-width:calc(100vw - 24px);font-size:14px}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:30;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s,opacity .25s,visibility .25s;background:var(--ink);color:var(--bg);border-radius:14px;max-width:calc(100vw - 24px);font-size:14px}
+.toast{visibility:hidden;opacity:0;pointer-events:none}
+.toast.on{transform:translate(-50%,0);visibility:visible;opacity:1;pointer-events:auto}
 .toast button{background:none;border:0;color:var(--bg);font-weight:700;cursor:pointer;min-height:34px;text-decoration:underline}
 .modal{position:fixed;inset:0;z-index:25;display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
@@ -209,7 +210,6 @@ main{padding-bottom:100px}
 <div class="top">
 <h1 id="ttl">Огляд</h1>
 <button class="btn" id="refresh" title="Оновити дані"><i class="ti ti-refresh"></i><span>Оновити</span></button>
-<button class="btn" id="undo" title="Скасувати мою останню зміну"><i class="ti ti-arrow-back-up"></i><span>Скасувати</span></button>
 <button class="btn pri" id="addBtn"><i class="ti ti-plus"></i><span>Додати оголошення</span></button>
 </div>
 <div id="view"><div class="boot">Завантажую дані з таблиці…</div></div>
@@ -261,13 +261,23 @@ const dueTxt=t=>t?`<span class="due ${dueCls(t)}">${dueCls(t)==='over'?'Прос
 const aiPill=s=>({'Completed':'ok','Partial':'warn','Manual review':'bad','Retry':'warn','Pending':'mut','Processing':'mut','Validating':'mut','Intake':'mut'}[s]||'mut');
 const prioCls=p=>String(p||'').toLowerCase();
 function ringSvg(f){const v=num(f.rating);const full=f.rKind==='Повний';const C=2*Math.PI*21;return `<div class="ring ${full?'':'pre'}" title="${full?'Повний':'Попередній'} рейтинг"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="26" cy="26" r="21" fill="none" stroke="${full?'var(--blue)':'var(--mut)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C*(v||0)/100} ${C}"/></svg><b>${v??'—'}</b></div>`}
-let tmr;function toast(m,u){$('tmsg').textContent=m;$('tundo').style.display=u?'':'none';$('toast').classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>$('toast').classList.remove('on'),4200)}
+let tmr;function toast(m,u){$('tmsg').textContent=m;$('tundo').style.display=u?'':'none';$('toast').classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>$('toast').classList.remove('on'),4000)}
 const errMsg=e=>String(e&&e.message||e).replace(/^Error:\s*/,'');
 
-async function load(quiet){
-  try{D=await run('apiGetData');$('who').textContent='Ви: '+D.me;$('sheetLink').href=D.sheetUrl;$('sync').textContent='Оновлено '+fmtT(Date.now());render();if(openId&&F(openId)&&!document.activeElement.closest('#drawer'))drawer(openId)}
-  catch(e){if(!quiet)$('view').innerHTML=`<div class="empty glass">Не вдалося завантажити дані: ${esc(errMsg(e))}. Таблиця залишається доступною напряму.</div>`}
-}
+/* Speed: the last data is kept on this device (per Telegram user) and shown at once on open;
+   fresh data comes in the background. History is loaded after the main data. */
+const UID=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user?String(TG.initDataUnsafe.user.id):'';
+const CK='hspt-data-'+UID,HK='hspt-hist-'+UID;let lastLoad=0,loading=null;
+function show(){$('who').textContent='Ви: '+D.me;$('sheetLink').href=D.sheetUrl;render();if(openId&&F(openId)&&!(document.activeElement&&document.activeElement.closest('#drawer')))drawer(openId)}
+function boot(){if(!UID)return;try{const c=JSON.parse(localStorage.getItem(CK)||'null');if(c&&c.D&&c.D.flats){D=c.D;try{D.hist=JSON.parse(localStorage.getItem(HK)||'null')}catch(e){}if(!Array.isArray(D.hist))D.hist=null;show();$('sync').textContent='Збережено '+fmtT(c.t)+' · оновлюю…'}}catch(e){}}
+function load(quiet){if(loading)return loading;loading=(async()=>{
+  try{const t0=performance.now();const n=await run('apiGetData');n.hist=D&&D.hist||null;D=n;lastLoad=Date.now();
+    try{localStorage.setItem(CK,JSON.stringify({t:lastLoad,D:Object.assign({},D,{hist:undefined})}))}catch(e){}
+    show();$('sync').textContent='Оновлено '+fmtT(lastLoad);console.log('apiGetData '+Math.round(performance.now()-t0)+' ms');loadHist()}
+  catch(e){const m=errMsg(e);if(/Немає доступу|через Telegram/.test(m)){try{localStorage.removeItem(CK);localStorage.removeItem(HK)}catch(x){}D=null}
+    if(!quiet||!D)$('view').innerHTML=`<div class="empty glass">Не вдалося завантажити дані: ${esc(m)}. Таблиця залишається доступною напряму.</div>`;else toast('Не вдалося оновити: '+m)}
+  finally{loading=null}})();return loading}
+async function loadHist(){try{const h=await run('apiGetHist');if(!D)return;D.hist=h;try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){}if(view==='history')render();if(openId&&F(openId)&&!(document.activeElement&&document.activeElement.closest('#drawer')))drawer(openId)}catch(e){}}
 
 /** Change one field: shown at once, written to Properties, rolled back on conflict or error. */
 async function change(id,key,val,label,noUndo){
@@ -368,7 +378,7 @@ function queue(){
   <p style="color:var(--mut);font-size:14px;margin:12px 0 0">Обробка запускається щохвилини. Якщо сайт блокує читання, оголошення чекає на текст від людини.</p></section>`;
 }
 function history(){
-  return `<section class="panel glass hist"><h2>Історія змін</h2>${D.hist.length?D.hist.map(h=>`<div class="row"><div style="flex:none;width:96px;font-size:13px;color:var(--mut)">${h.t?fmtDT(h.t):''}</div><div class="grow"><div class="ch"><b>${esc(h.who)}</b> · ${h.id?`<span class="clk" data-open="${esc(h.id)}" style="color:var(--blue)">${esc(h.id)}</span> · `:''}${esc(h.field)} <span style="color:var(--mut)">· ${esc(h.ch)}</span></div><div class="ch">${h.from!==''?`<s>${esc(h.from)}</s> → `:''}${esc(h.to)||'—'}</div></div></div>`).join(''):'<div class="empty">Змін ще немає</div>'}</section>`;
+  return `<section class="panel glass hist"><h2>Історія змін</h2>${!D.hist?'<p style="color:var(--mut)">Завантажую історію…</p>':D.hist.length?D.hist.map(h=>`<div class="row"><div style="flex:none;width:96px;font-size:13px;color:var(--mut)">${h.t?fmtDT(h.t):''}</div><div class="grow"><div class="ch"><b>${esc(h.who)}</b> · ${h.id?`<span class="clk" data-open="${esc(h.id)}" style="color:var(--blue)">${esc(h.id)}</span> · `:''}${esc(h.field)} <span style="color:var(--mut)">· ${esc(h.ch)}</span></div><div class="ch">${h.from!==''?`<s>${esc(h.from)}</s> → `:''}${esc(h.to)||'—'}</div></div></div>`).join(''):'<div class="empty">Змін ще немає</div>'}</section>`;
 }
 
 function fact(f,k){const v=f[k];const unk=v==null||v===''||v==='Невідомо';const ai=D.aiKeys.includes(k);const ver=f.verifiedList.includes(k);const byAi=f.aiList.includes(k)&&!ver;
@@ -376,7 +386,7 @@ function fact(f,k){const v=f[k];const unk=v==null||v===''||v==='Невідомо
   return `<div class="f"><span>${esc(D.labels[k])}</span><b class="${unk?'unk':''}"><span class="ev" data-edit="${k}" title="Змінити">${esc(shown)}</span>${byAi?'<span class="pill mut" title="Заповнив AI, ще не перевірено">AI</span>':''}${ai?`<button class="lock ${ver?'on':''}" data-lock="${k}" title="${ver?'Перевірено людиною: AI не змінює':'Позначити як перевірене'}" aria-label="Перевірено"><i class="ti ${ver?'ti-lock':'ti-lock-open'}"></i></button>`:''}</b></div>`}
 function drawer(id){
   openId=id;const f=F(id);if(!f){closeD();return}
-  const ts=D.tasks.filter(t=>t.flat===id);const hs=D.hist.filter(h=>h.id===id).slice(0,10);
+  const ts=D.tasks.filter(t=>t.flat===id);const hs=(D.hist||[]).filter(h=>h.id===id).slice(0,10);
   const stars=(k,l)=>`<div class="stars"><span>${l}</span>${[1,2,3,4,5].map(n=>`<button class="${num(f[k])>=n?'on':''}" data-sc="${k}" data-v="${n}" aria-label="${l} ${n} з 5">★</button>`).join('')}</div>`;
   const W=D.settings.weights;
   $('drawer').innerHTML=`<div class="dh"><div><div style="color:var(--mut);font-size:14px">${esc(f.id)} · ${esc(f.zone)} · ${esc(f.source)}</div><h2 class="title-ed" data-edit="name" title="Змінити назву">${esc(f.name)}</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">${num(f.rent)??'?'} €</span><span class="pill">${num(f.area)??'?'} м²</span><span class="pill">${esc(f.typ)}</span>${f.url?`<a class="pill mut" href="${esc(f.url)}" target="_blank" rel="noopener">Оригінал <i class="ti ti-external-link"></i></a>`:''}</div></div><button class="x" id="dx" aria-label="Закрити"><i class="ti ti-x"></i></button></div>
@@ -430,7 +440,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('#refresh')){load();return}
   const op=e.target.closest('[data-open]');if(op&&!e.target.closest('input')){drawer(op.dataset.open);return}
 });
-async function addUrl(u,ok){try{const r=await run('apiAddUrl',u);if(r.duplicate){toast('Це оголошення вже є: '+r.duplicate);ok&&ok();drawer(r.duplicate);return}toast('Додано в чергу. ID зʼявиться протягом хвилини');ok&&ok();load(true)}catch(err){toast(errMsg(err))}}
+async function addUrl(u,ok){try{const r=await run('apiAddUrl',u);if(r.duplicate){toast('Це оголошення вже є: '+r.duplicate);ok&&ok();drawer(r.duplicate);return}toast('Додано в чергу. Квартира зʼявиться приблизно за хвилину');ok&&ok();load(true);setTimeout(()=>load(true),60000);setTimeout(()=>load(true),150000)}catch(err){toast(errMsg(err))}}
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.dataset.task){const k=D.tasks.find(x=>x.id===t.dataset.task);const done=t.checked;k.status=done?'Виконана':'Відкрита';render();if(openId)drawer(openId);try{await run('apiSetTaskDone',k.id,done);load(true)}catch(err){k.status=done?'Відкрита':'Виконана';render();toast(errMsg(err))}return}
@@ -453,8 +463,8 @@ document.addEventListener('drop',e=>{const c=e.target.closest('[data-col]');if(!
   change(id,'status',c.dataset.col)});
 document.addEventListener('click',e=>{if(e.target.closest('#mclose')){const v=$('mval').value;closeM();change(openId,'status',v);closeD()}});
 document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.col.over').forEach(x=>x.classList.remove('over'))});
-setInterval(()=>{if(document.visibilityState==='visible'&&!$('modal').classList.contains('on')&&!(document.activeElement&&document.activeElement.closest('#drawer')))load(true)},60000);
-load();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&Date.now()-lastLoad>60000&&!$('modal').classList.contains('on'))load(true)});
+boot();load(!!D);
 }
 </script>
 </body>
