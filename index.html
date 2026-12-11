@@ -177,7 +177,9 @@ a.opt{text-decoration:none;color:var(--ink)}
 .opt .ti-check{margin-left:auto;color:var(--acc);font-size:18px}
 .ogrp{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin:12px 12px 4px}
 
-.det{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.det{position:fixed;inset:0;z-index:35;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .34s cubic-bezier(.32,.72,0,1),visibility 0s linear .34s;visibility:hidden;will-change:transform}
+.det.on{transition:transform .34s cubic-bezier(.32,.72,0,1),visibility 0s}
+.fc,.kc,.vw,.stat{transition:transform .12s ease}.fc:active,.kc:active,.vw:active,.stat:active{transform:scale(.975)}
 .det.on{transform:none;visibility:visible}
 .dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(var(--safeT) + 8px) 12px 8px;background:rgba(13,18,32,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .dbar .id{font-weight:600;font-size:15px;flex:1;text-align:center;color:var(--mut)}
@@ -278,6 +280,7 @@ details summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:36px;d
 /* ===== 2.1: logo, cover, hero, native editors, characteristics, ratings, onboarding ===== */
 .logo{display:block;flex:none}
 .rail .brand{display:flex;gap:10px;align-items:center}
+.logo{border-radius:50%;box-shadow:0 4px 18px rgba(36,80,184,.35)}
 .cover{position:relative;margin:12px 0 0;border-radius:var(--r3);overflow:hidden;background:var(--s2);aspect-ratio:16/10;max-height:250px;width:100%}
 .cover img{width:100%;height:100%;object-fit:cover;display:block}
 .cover .cbtn{position:absolute;right:10px;bottom:10px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:rgba(13,18,32,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
@@ -343,14 +346,16 @@ details.card>summary::after{content:"";margin-left:auto;width:8px;height:8px;bor
 details.card[open]>summary::after{transform:rotate(-135deg)}
 details.card>summary .r{margin-left:auto;font-weight:500;font-size:13px;color:var(--mut)}
 button.f{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;text-align:left;font:inherit;font-size:14px}
-.en{display:inline-grid;place-items:center;min-width:32px;padding:0 6px;height:26px;border-radius:7px;font-weight:800;font-size:14px;color:#fff;background:var(--e)}
+.en,.kf3 .en{display:inline-grid;place-items:center;min-width:32px;padding:0 6px;height:26px;border-radius:7px;font-weight:800;font-size:14px;color:var(--et,#fff);background:var(--e);box-shadow:0 2px 10px color-mix(in srgb,var(--e) 45%,transparent)}
 /* editors */
 .numed{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:10px}
 .numed button{height:56px;border-radius:16px;border:1px solid var(--line2);background:var(--bg2);font-size:26px;color:var(--ink)}
 .numed input{text-align:center;font-size:32px;font-weight:700;min-height:64px;border:0;background:none;letter-spacing:-.02em;padding:0}
-.wheel{height:132px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);scrollbar-width:none;border-radius:var(--r2);background:var(--bg2);position:relative;overscroll-behavior:contain}
+.wheelbox{position:relative}.wheelbox::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:38px;transform:translateY(-50%);border-radius:10px;background:rgba(155,189,255,.1);border:1px solid rgba(155,189,255,.18);pointer-events:none}
+.wheel{perspective:600px;height:190px;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);scrollbar-width:none;border-radius:var(--r2);background:var(--bg2);position:relative;overscroll-behavior:contain}
 .wheel::-webkit-scrollbar{display:none}
-.wheel div{height:44px;display:grid;place-items:center;scroll-snap-align:center;font-size:17px;color:var(--mut);font-variant-numeric:tabular-nums}
+.wheel div{height:38px;display:grid;place-items:center;scroll-snap-align:center;font-size:18px;color:var(--mut);font-variant-numeric:tabular-nums;transform-origin:50% 50%;will-change:transform,opacity}
+.wheel div.sp{height:76px;scroll-snap-align:none}
 .wheel div.on{color:var(--ink);font-weight:700;font-size:21px}
 .qv{display:flex;gap:8px;flex-wrap:wrap}
 .qv button{flex:1;min-height:42px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);font-weight:600;min-width:72px;color:var(--ink);padding:0 10px}
@@ -359,7 +364,7 @@ button.f{width:100%;background:none;border:0;border-bottom:1px solid var(--line)
 .segw button{flex:1;min-width:52px;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);font-weight:700;font-size:15px;color:var(--ink);padding:0 8px}
 .segw button.on{background:var(--acc);color:#fff;border-color:transparent}
 .eg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.eg button{min-height:52px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:18px;color:#fff;background:var(--e)}
+.eg button{min-height:52px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:18px;color:var(--et,#fff);background:var(--e)}
 .eg button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
 .eg .unk{background:var(--s3);color:var(--mut);grid-column:span 4;font-size:14px;font-weight:600;min-height:44px}
 /* add form */
@@ -372,10 +377,10 @@ button.f{width:100%;background:none;border:0;border-bottom:1px solid var(--line)
 .okbox>.ti{font-size:46px;color:var(--ok)}
 /* onboarding */
 .tour{position:fixed;inset:0;z-index:80}
-.tour .hole{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgba(4,8,18,.74);transition:left .35s cubic-bezier(.2,.8,.2,1),top .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;outline:2px solid var(--acc2);outline-offset:3px}
+.tour .hole{position:fixed;border-radius:18px;box-shadow:0 0 0 200vmax rgba(4,8,18,.74);transition:left .34s cubic-bezier(.32,.72,0,1),top .34s cubic-bezier(.32,.72,0,1),width .34s cubic-bezier(.32,.72,0,1),height .34s cubic-bezier(.32,.72,0,1);pointer-events:none;outline:2px solid var(--acc2);outline-offset:3px}
 .tour .hole.none{outline:0}
-.tour .tip{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:#1a2540;border:1px solid rgba(155,189,255,.28);border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);transition:top .35s cubic-bezier(.2,.8,.2,1);animation:tin .32s ease}
-@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.tour .tip{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:#1a2540;border:1px solid rgba(155,189,255,.28);border-radius:22px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:tin .3s cubic-bezier(.32,.72,0,1)}
+@keyframes tin{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .tour .step{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--acc2);text-transform:uppercase}
 .tour h3{margin:6px 0;font-size:19px;letter-spacing:-.01em}
 .tour p{margin:0;color:#c9d3e8;font-size:14.5px;line-height:1.5}
@@ -456,8 +461,8 @@ const ENUMS={lift:YN,aircon:YN,wash:YN,dryer:YN,dish:YN,fridge:YN,oven:YN,balcon
 const NUMS=['rent','area','useful','dep','prep','comm','walk','center'];
 const FACTS=['rent','area','useful','typ','ptype','floor','lift','state','furn','aircon','wash','dryer','dish','fridge','oven','balcony','terrace','garden','light','mold','cat','work2','heat','energy','dep','prep','comm','guar','docs','minterm','avail','muni','district','addr','transit','walk','center','nocar'];
 const PARTS=['sP','sS','sA','sL','sC','sO'];
-const LOGO_BODY='<defs><linearGradient id="bhg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BBDFF"/><stop offset="1" stop-color="#5685F5"/></linearGradient><mask id="bhm"><rect width="64" height="64" fill="#fff"/><path fill="#000" d="M29.5 29v-5.5a2.5 2.5 0 0 1 5 0V29z"/><path fill="#000" d="M28 49v-5a4 4 0 0 1 8 0v5z"/></mask></defs><circle cx="49" cy="13" r="4.5" fill="#F3C76B"/><g fill="url(#bhg)" mask="url(#bhm)"><rect x="24" y="10" width="4" height="5" rx=".6"/><rect x="30" y="10" width="4" height="5" rx=".6"/><rect x="36" y="10" width="4" height="5" rx=".6"/><rect x="23" y="14.5" width="18" height="2.6" rx=".6"/><rect x="25" y="17" width="14" height="18"/><rect x="15" y="30" width="4" height="5" rx=".6"/><rect x="21" y="30" width="4" height="5" rx=".6"/><rect x="39" y="30" width="4" height="5" rx=".6"/><rect x="45" y="30" width="4" height="5" rx=".6"/><rect x="15" y="34" width="34" height="15" rx="1.5"/></g><path d="M11 55.5c3.5-3 7-3 10.5 0s7 3 10.5 0 7-3 10.5 0 7 3 10.5 0" fill="none" stroke="#5685F5" stroke-width="3" stroke-linecap="round"/>';
-let logoN=0;const LOGO=(n=28)=>{const u='l'+(++logoN);return `<svg class="logo" width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true">${LOGO_BODY.replace(/bh([gm])/g,'bh$1'+u)}</svg>`};
+const LOGO_BODY='<defs><radialGradient id="bh_bg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#2450B8"/><stop offset=".55" stop-color="#14286A"/><stop offset="1" stop-color="#0B1226"/></radialGradient><linearGradient id="bh_sun" x1=".1" y1=".1" x2=".9" y2=".9"><stop offset="0" stop-color="#FFD66E"/><stop offset=".55" stop-color="#F59A3E"/><stop offset="1" stop-color="#C9503A"/></linearGradient><linearGradient id="bh_wall" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E7EDFA"/><stop offset="1" stop-color="#AFC2EC"/></linearGradient><linearGradient id="bh_pt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1E9E57"/><stop offset=".55" stop-color="#1E9E57"/><stop offset=".6" stop-color="#E53935"/><stop offset="1" stop-color="#E53935"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="url(#bh_bg)"/><circle cx="32" cy="32" r="31.3" fill="none" stroke="#6E98FF" stroke-opacity=".35" stroke-width=".9"/><circle cx="24.5" cy="30" r="12" fill="url(#bh_sun)"/><g fill="url(#bh_wall)"><rect x="31" y="19.6" width="14.6" height="29"/><rect x="30.2" y="17.4" width="16.2" height="2.6" rx=".4"/><rect x="30.30" y="15.2" width="1.8" height="2.4" rx=".3"/><rect x="33.15" y="15.2" width="1.8" height="2.4" rx=".3"/><rect x="36.00" y="15.2" width="1.8" height="2.4" rx=".3"/><rect x="38.85" y="15.2" width="1.8" height="2.4" rx=".3"/><rect x="41.70" y="15.2" width="1.8" height="2.4" rx=".3"/><rect x="44.55" y="15.2" width="1.8" height="2.4" rx=".3"/><circle cx="30.9" cy="10.7" r=".55"/><path d="M29.2 12.8a1.7 1.7 0 0 1 3.4 0V17.2H29.2z"/><circle cx="45.7" cy="10.7" r=".55"/><path d="M44.0 12.8a1.7 1.7 0 0 1 3.4 0V17.2H44.0z"/><rect x="15" y="38.4" width="27" height="10.4"/><rect x="15.30" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="18.25" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="21.20" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="24.15" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="27.10" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="30.05" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="33.00" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="35.95" y="36.2" width="1.8" height="2.4" rx=".3"/><rect x="38.90" y="36.2" width="1.8" height="2.4" rx=".3"/><circle cx="15.4" cy="31.3" r=".55"/><path d="M13.700000000000001 33.4a1.7 1.7 0 0 1 3.4 0V37.8L15.4 40.6L13.700000000000001 37.8z"/><circle cx="41.6" cy="31.3" r=".55"/><path d="M39.9 33.4a1.7 1.7 0 0 1 3.4 0V37.8L41.6 40.6L39.9 37.8z"/><circle cx="47.4" cy="33.5" r=".55"/><path d="M45.699999999999996 35.6a1.7 1.7 0 0 1 3.4 0V40.0L47.4 42.8L45.699999999999996 40.0z"/></g><path fill="#8EA6DD" fill-opacity=".55" d="M42.4 20h3.2v28.6h-3.2zM15 46.6h27v2.2H15z"/><rect x="35.6" y="29.6" width="5.4" height="1.2" rx=".4" fill="#C9D6F2"/><g fill="#1B2A5E"><path d="M36.9 27.6v-2.9a1.4 1.4 0 0 1 2.8 0v2.9z"/><path d="M37.3 34.6v-2.3a1 1 0 0 1 2 0v2.3z"/><rect x="19" y="42" width="1.7" height="2.2" rx=".3"/><rect x="24.2" y="42" width="1.7" height="2.2" rx=".3"/><rect x="29.4" y="42" width="1.7" height="2.2" rx=".3"/></g><path d="M8.5 51.2c5-3.6 10-3.6 15 0s10 3.6 15 0" fill="none" stroke="#4F8BF5" stroke-width="3" stroke-linecap="round"/><path d="M38.5 51.2c3.6-2.7 8.2-3.6 12-2.1 2 .8 3.8.8 5.2-.1" fill="none" stroke="url(#bh_pt)" stroke-width="2.4" stroke-linecap="round"/>';
+let logoN=0;const LOGO=(n=28)=>{const u='l'+(++logoN);return `<svg class="logo" width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true">${LOGO_BODY.replace(/bh_(\w+)/g,'bh_$1'+u)}</svg>`};
 /* 2.1 characteristics: level 1 = key parameters (completeness), level 2 = quick yes/no, level 3 = everything else */
 const LVL1=['rent','area','typ','district','floor','energy','state','avail'];
 const L1N={rent:'Ціна',area:'Площа',typ:'Тип',district:'Район',floor:'Поверх',energy:'Енергоклас',state:'Стан',avail:'Доступність'};
@@ -466,7 +471,8 @@ const LVL2=[['Умови проживання',[['cat','Можна з котом
   ['Побутова техніка',[['fridge','Холодильник'],['wash','Пральна машина'],['dryer','Сушильна машина'],['oven','Духовка і варильна поверхня'],['dish','Посудомийна машина']]]];
 const TRI={'':[['y','Так','✓'],['n','Ні','✕'],['u','Невідомо','?']],inv:[['y','Ні','✓'],['n','Так','✕'],['u','Невідомо','?']],
   light:[['y','Хороше','✓'],['p','Середнє','~'],['n','Погане','✕'],['u','Невідомо','?']],furn:[['y','Так','✓'],['p','Частково','½'],['n','Ні','✕'],['u','Невідомо','?']]};
-const ENERGY=[['A+','#15803d'],['A','#16a34a'],['B','#65a30d'],['B-','#8fa61b'],['C','#b59a12'],['D','#d97706'],['E','#ea580c'],['F','#dc2626']];
+const ENERGY=[['A+','#00a651','#fff'],['A','#4cb848','#fff'],['B','#b5d334','#13210a'],['B-','#e2e331','#2a2500'],['C','#ffc20e','#2a1d00'],['D','#f7941d','#2a1300'],['E','#ef4423','#fff'],['F','#d2232a','#fff']];
+const enSt=e=>`--e:${e[1]};--et:${e[2]}`;
 const AIST={Pending:['Очікує обробки',''],Intake:['Очікує обробки',''],Retry:['Очікує обробки',''],Processing:['Обробляється',''],Validating:['Обробляється',''],
   Completed:['Дані отримано','ok'],Partial:['Частково заповнено','warn'],'Manual review':['Потрібне ручне заповнення','warn'],Error:['Помилка обробки','bad']};
 const filled=(f,k)=>{const v=f[k];return !(v==null||v===''||v==='Невідомо')};
@@ -567,7 +573,7 @@ async function loadHist(){try{const h=await run('apiGetHist');if(!D)return;D.his
 /** Change one field: shown at once, written to the sheet, rolled back on conflict or error. */
 async function change(id,key,val,label,noUndo){
   const f=F(id);if(!f)return;const old=f[key]??'';if(String(old)===String(val??''))return;
-  const pk=id+'|'+key;f[key]=val;pend.set(pk,val);render();if(openId===id&&!editing())detail(id);
+  const pk=id+'|'+key;f[key]=val;pend.set(pk,val);if(openId===id&&!editing())detail(id);requestAnimationFrame(()=>render());
   try{const r=await run('apiUpdate',id,key,old===''?null:old,val===''?null:val);pend.delete(pk);
     if(r.conflict){f[key]=r.current;toast(`Хтось уже змінив це поле (${r.by||'інша людина'}). Показую актуальне.`)}
     else{Object.assign(f,r.flat);if(!noUndo)undoStack.push({id,key,old,val});toast(`${label||D.labels[key]||key}: ${fmtVal(key,val)||'—'}`,!noUndo)}
@@ -716,7 +722,7 @@ const histRow=h=>`<div class="hrow"><span class="dim">${h.t?fmtWhen(h.t):''}</sp
 /* ---------- Картка квартири (full screen) ---------- */
 function fact(f,k){const v=f[k];const unk=!filled(f,k);const ver=(f.verifiedList||[]).includes(k);const byAi=(f.aiList||[]).includes(k)&&!ver;const en=k==='energy'&&enOf(v);
   const shown=unk?'—':(k==='avail'&&typeof v==='number'?(v<=Date.now()?'Зараз':fmtD(v)):k==='rent'||k==='comm'?v+' €':k==='area'||k==='useful'?v+' м²':['walk','center'].includes(k)?v+' хв':['dep','prep'].includes(k)?v+' міс':v);
-  return `<button class="f" data-edit="${k}"><span>${esc(D.labels[k]||L1N[k]||k)}</span><b class="${unk?'unk':''}">${en?`<span class="en" style="--e:${en[1]}">${esc(en[0])}</span>`:esc(shown)}${byAi?'<span class="aitag" title="Заповнено автоматично, людина ще не перевіряла">авто</span>':''}${ver?'<i class="ti ti-shield-check" style="color:var(--dim);font-size:14px" title="Захищено від автозаповнення"></i>':''}</b></button>`}
+  return `<button class="f" data-edit="${k}"><span>${esc(D.labels[k]||L1N[k]||k)}</span><b class="${unk?'unk':''}">${en?`<span class="en" style="${enSt(en)}">${esc(en[0])}</span>`:esc(shown)}${byAi?'<span class="aitag" title="Заповнено автоматично, людина ще не перевіряла">авто</span>':''}${ver?'<i class="ti ti-shield-check" style="color:var(--dim);font-size:14px" title="Захищено від автозаповнення"></i>':''}</b></button>`}
 function triRow(f,k,label,kind){const opts=TRI[kind||''];const cur=String(f[k]??'');
   return `<div class="tri"><span>${esc(label)}</span><div class="o">${opts.map(([c,v,ic])=>`<button class="${c} ${cur===v||(c==='u'&&!cur)?'on':''}" data-tri="${k}" data-v="${esc(v)}" aria-label="${esc(label)}: ${esc(c==='u'?'невідомо':v)}" aria-pressed="${cur===v}">${ic}</button>`).join('')}</div></div>`}
 const mapsUrl=f=>/^https?:\/\//.test(String(f.maps||''))?f.maps:f.addr?'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([f.addr,f.district||f.muni,'Portugal'].filter(Boolean).join(', ')):'';
@@ -740,7 +746,7 @@ function detail(id){
   <div class="hero"><div class="loc">${esc([f.district,f.zone,f.source].filter(Boolean).join(' · '))}</div>
    <h1 data-edit="name" title="Змінити назву">${esc(f.name)}</h1>
    <div class="pr2"><button class="rent ${num(f.rent)?'':'unk'}" data-edit="rent">${num(f.rent)?`€${num(f.rent).toLocaleString('uk-UA')} <small>/ місяць</small>`:'<i class="ti ti-plus"></i> Вказати ціну'}</button><button class="stbtn2" data-stpick="${esc(f.id)}" aria-label="Змінити статус">${stPill(f)}<i class="ti ti-chevron-down"></i></button></div>
-   <div class="kf3"><button data-edit="area"><i class="ti ti-ruler-2"></i><b class="${num(f.area)?'':'unk'}">${num(f.area)?String(num(f.area)).replace('.',',')+' м²':'—'}</b><span>Площа</span></button><button data-edit="typ"><i class="ti ti-bed"></i><b class="${filled(f,'typ')?'':'unk'}">${esc(filled(f,'typ')?f.typ:'—')}</b><span>Тип</span></button><button data-edit="energy"><i class="ti ti-bolt"></i><b class="${filled(f,'energy')?'':'unk'}">${en?`<span class="en" style="--e:${en[1]}">${esc(en[0].replace('-','−'))}</span>`:esc(filled(f,'energy')?f.energy:'—')}</b><span>Енергоклас</span></button></div>
+   <div class="kf3"><button data-edit="area"><i class="ti ti-ruler-2"></i><b class="${num(f.area)?'':'unk'}">${num(f.area)?String(num(f.area)).replace('.',',')+' м²':'—'}</b><span>Площа</span></button><button data-edit="typ"><i class="ti ti-bed"></i><b class="${filled(f,'typ')?'':'unk'}">${esc(filled(f,'typ')?f.typ:'—')}</b><span>Тип</span></button><button data-edit="energy"><i class="ti ti-bolt"></i><b class="${filled(f,'energy')?'':'unk'}">${en?`<span class="en" style="${enSt(en)}">${esc(en[0].replace('-','−'))}</span>`:esc(filled(f,'energy')?f.energy:'—')}</b><span>Енергоклас</span></button></div>
    <div class="links">${f.url?`<a class="btn sm" href="${esc(f.url)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i>Оригінал</a>`:''}${mapsUrl(f)?`<a class="btn sm" href="${esc(mapsUrl(f))}" target="_blank" rel="noopener"><i class="ti ti-route"></i>Маршрут</a>`:''}</div>
    ${aiLine(f)}</div>
   <div class="card dwork">
@@ -781,7 +787,7 @@ if(TG&&TG.BackButton){try{TG.BackButton.onClick(()=>{if(sheetOn())closeSheet();e
 /* ---------- sheets ---------- */
 const sheetOn=()=>$('sheet').classList.contains('on');
 function sheet(title,body){$('sheet').innerHTML=`<div class="grab"></div><h2>${title}<button class="ib x" data-act="sclose" aria-label="Закрити"><i class="ti ti-x"></i></button></h2>${body}`;$('sheet').classList.add('on');$('scrim').classList.add('on');$('sheet').scrollTop=0;if(TG&&TG.BackButton){try{TG.BackButton.show()}catch(e){}}}
-function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(TG&&TG.BackButton&&!openId){try{TG.BackButton.hide()}catch(e){}}}
+function closeSheet(){const ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#sheet'))ae.blur();$('sheet').classList.remove('on');$('scrim').classList.remove('on');if(TG&&TG.BackButton&&!openId){try{TG.BackButton.hide()}catch(e){}}}
 const acts=(go,label)=>`<p class="err" id="merr"></p><div class="row2"><button class="btn" data-act="sclose">Скасувати</button><button class="btn pri" id="${go}">${label}</button></div>`;
 function statusSheet(id,only){const f=F(id);const S=D.settings.statuses.filter(s=>!only||(s.active?s.group:'Закриті')===only);const groups=[];S.forEach(s=>{const g=s.active?s.group:'Закриті';if(!groups.includes(g))groups.push(g)});
   sheet(`Статус · ${esc(id)}`,`<div class="opts">${groups.map(g=>`<div class="ogrp">${esc(g)}</div>${S.filter(s=>(s.active?s.group:'Закриті')===g).map(s=>`<button class="opt" data-setst="${esc(s.name)}" data-id="${esc(id)}"><span class="st ${gcls(g)}">${esc(s.name)}</span>${f.status===s.name?'<i class="ti ti-check"></i>':''}</button>`).join('')}`).join('')}</div>`)}
@@ -816,17 +822,17 @@ function viewSheet(id){const f=id&&F(id);const t=f?vwAt(f):null;const cand=D.fla
   <div class="row2"><label class="fl">Дата<input type="date" id="vd" value="${t?toLocalDate(t):''}"></label><label class="fl">Час<input type="time" id="vt" value="${t?toLocalTime(t):''}"></label></div><p class="small dim" style="margin:0">Час можна не вказувати: тоді покажемо лише дату.</p>
   <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="vs" checked style="width:22px;height:22px;min-height:0">Статус → «Перегляд заплановано», якщо квартира ще на ранньому етапі</label>
   ${acts('vgo','Зберегти')}${f&&(t||f.viewAt)?'<button class="btn ghost sm danger" id="vdel">Прибрати дату перегляду</button>':''}</div>`);$('sheet').dataset.vid=id||''}
-const WCFG={rent:{min:400,max:4000,st:50,q:[1100,1200,1300,1400],u:'€',ph:'1250',sub:'на місяць'},area:{min:15,max:250,st:1,q:[55,70,85,100],u:'м²',ph:'85',sub:'можна з десятими: 85,5'}};
+const WCFG={rent:{min:300,max:5000,st:10,q:[1100,1200,1300,1400],u:'€',ph:'1250',sub:'на місяць'},area:{min:15,max:250,st:1,q:[55,70,85,100],u:'м²',ph:'85',sub:'можна з десятими: 85,5'}};
 function editSheet(k){const f=F(openId);const v=f[k]??'';const lbl=D.labels[k]||L1N[k]||k;const ver=(f.verifiedList||[]).includes(k);const ai=(D.aiKeys||[]).includes(k);
   const prot=ai?`<button class="btn ghost sm" data-lock="${k}" style="align-self:center">${ver?'<i class="ti ti-shield-check"></i>Захищено від автозаповнення · зняти':'<i class="ti ti-shield"></i>Захистити від автозаповнення'}</button>`:'';
   const unkBtn=`<button class="btn ${filled(f,k)?'':'pri'}" data-pick="Невідомо">Невідомо</button>`;let body;
   if(WCFG[k]){const c=WCFG[k];const cur=num(v);const vals=[];for(let x=c.min;x<=c.max;x+=c.st)vals.push(x);
     body=`<div class="numed"><button data-step="-${c.st}" aria-label="Менше">−</button><input type="text" id="mval" inputmode="decimal" autocomplete="off" value="${cur==null?'':String(cur).replace('.',',')}" placeholder="${c.ph}" aria-label="${esc(lbl)}"><button data-step="${c.st}" aria-label="Більше">+</button></div>
     <div class="small muted" style="text-align:center;margin-top:-8px">${c.u} · ${c.sub}</div>
-    <div class="wheel" id="whl" data-k="${k}"><div></div>${vals.map(x=>`<div data-wv="${x}">${x.toLocaleString('uk-UA')} ${c.u}</div>`).join('')}<div></div></div>
+    <div class="wheelbox"><div class="wheel" id="whl" data-k="${k}"><div class="sp"></div>${vals.map(x=>`<div data-wv="${x}">${x.toLocaleString('uk-UA')} ${c.u}</div>`).join('')}<div class="sp"></div></div></div>
     <div class="qv">${c.q.map(x=>`<button data-qv="${x}" class="${cur===x?'on':''}">${x.toLocaleString('uk-UA')} ${c.u}</button>`).join('')}</div>${acts('msave','Зберегти')}${unkBtn}`}
   else if(k==='typ')body=`<div class="segw">${['T0','T1','T2','T3','T4+'].map(o=>`<button class="${v===o?'on':''}" data-pick="${o}">${o}</button>`).join('')}</div>${unkBtn}`;
-  else if(k==='energy'){const e=enOf(v);body=`<div class="eg">${ENERGY.map(([x,c])=>`<button style="--e:${c}" class="${e&&e[0]===x?'on':''}" data-pick="${x}" aria-label="Клас ${x}">${x.replace('-','−')}</button>`).join('')}<button class="unk ${filled(f,k)?'':'on'}" data-pick="Невідомо">Невідомо</button></div>${filled(f,k)&&!e?`<p class="small muted" style="margin:0">Зараз у таблиці: ${esc(v)}</p>`:''}`}
+  else if(k==='energy'){const e=enOf(v);body=`<div class="eg">${ENERGY.map(([x,c,t])=>`<button style="--e:${c};--et:${t}" class="${e&&e[0]===x?'on':''}" data-pick="${x}" aria-label="Клас ${x}">${x.replace('-','−')}</button>`).join('')}<button class="unk ${filled(f,k)?'':'on'}" data-pick="Невідомо">Невідомо</button></div>${filled(f,k)&&!e?`<p class="small muted" style="margin:0">Зараз у таблиці: ${esc(v)}</p>`:''}`}
   else if(k==='floor')body=`<div class="segw">${['R/C','1','2','3','4','5','6','7','8+'].map(o=>`<button class="${String(v)===o?'on':''}" data-pick="${o}">${o}</button>`).join('')}</div><label class="fl">Інше значення<input type="text" id="mval" value="${esc(filled(f,k)?v:'')}" placeholder="Напр.: 2º Esq, мансарда"></label>${acts('msave','Зберегти')}${unkBtn}`;
   else if(k==='avail'){const t=typeof v==='number'?v:null;body=`<div class="segw"><button data-pick="now" class="${t&&t<=Date.now()?'on':''}">Зараз</button><button data-pick="" class="${!v?'on':''}">Невідомо</button></div><label class="fl">З певної дати<input type="date" id="mdate" value="${t?toLocalDate(t):''}"></label>${acts('dsave','Зберегти дату')}`}
   else if(k==='district'){const cnt={};D.flats.forEach(x=>{if(x.district)cnt[x.district]=(cnt[x.district]||0)+1});const all=Object.keys(cnt).sort();const top=all.slice().sort((a,b)=>cnt[b]-cnt[a]).slice(0,8);
@@ -835,37 +841,54 @@ function editSheet(k){const f=F(openId);const v=f[k]??'';const lbl=D.labels[k]||
   else body=(['questions','pros','cons'].includes(k)?`<textarea id="mval" style="min-height:140px">${esc(v)}</textarea>`:`<input type="${NUMS.includes(k)?'number':'text'}" ${NUMS.includes(k)?'inputmode="decimal" step="any"':''} id="mval" value="${esc(v)}">`)+acts('msave','Зберегти');
   sheet(esc(lbl),`<div class="form">${body}${prot}</div>`);$('sheet').dataset.key=k;
   if(WCFG[k])setTimeout(()=>wheelTo(num(v)),30);else if($('mval')&&!['district','floor'].includes(k))setTimeout(()=>$('mval')&&$('mval').focus(),150)}
-let wProg=0,wT=null;
-function wheelTo(x){const w=$('whl');if(!w)return;const c=WCFG[w.dataset.k];const i=x==null?Math.round((c.q[1]-c.min)/c.st):Math.max(0,Math.min(Math.round((x-c.min)/c.st),Math.round((c.max-c.min)/c.st)));
-  wProg=Date.now();w.scrollTop=i*44;w.querySelectorAll('[data-wv]').forEach((d,j)=>d.classList.toggle('on',j===i))}
-document.addEventListener('scroll',e=>{const w=e.target;if(!w||w.id!=='whl')return;clearTimeout(wT);wT=setTimeout(()=>{if(Date.now()-wProg<250)return;const c=WCFG[w.dataset.k];const i=Math.round(w.scrollTop/44);const x=c.min+i*c.st;
-  w.querySelectorAll('[data-wv]').forEach((d,j)=>d.classList.toggle('on',j===i));const m=$('mval');if(m&&Number(m.value)!==x){m.value=x;hap('sel');document.querySelectorAll('[data-qv]').forEach(b=>b.classList.toggle('on',+b.dataset.qv===x))}},90)},true);
+let wProg=0,wLast=-1,wRaf=0,wHold=null;const WH=38;
+function wheelIdx(w){const c=WCFG[w.dataset.k];return Math.max(0,Math.min(Math.round(w.scrollTop/WH),Math.round((c.max-c.min)/c.st)))}
+function wheelPaint(w){const mid=w.scrollTop+w.clientHeight/2;const items=w.querySelectorAll('[data-wv]');const i0=Math.max(0,Math.floor(w.scrollTop/WH)-4),i1=Math.min(items.length,i0+10);
+  w.querySelectorAll('[data-wv].on').forEach(d=>d.classList.remove('on'));for(let j=i0;j<i1;j++){const d=items[j];const cy=76+j*WH+WH/2;const k=(cy-mid)/WH;const a=Math.max(-3,Math.min(3,k));
+    d.style.transform=`rotateX(${-a*20}deg) scale(${1-Math.abs(a)*.06})`;d.style.opacity=String(Math.max(.18,1-Math.abs(a)*.3));d.classList.toggle('on',Math.abs(k)<.5)}}
+function wheelTo(x){const w=$('whl');if(!w)return;const c=WCFG[w.dataset.k];const n=Math.round((c.max-c.min)/c.st);const i=x==null?Math.round((c.q[1]-c.min)/c.st):Math.max(0,Math.min(Math.round((x-c.min)/c.st),n));
+  wProg=Date.now();wLast=i;w.scrollTop=i*WH;wheelPaint(w)}
+function wheelSet(v){const m=$('mval');if(!m)return;m.value=String(v).replace('.',',');document.querySelectorAll('[data-qv]').forEach(b=>b.classList.toggle('on',+b.dataset.qv===v))}
+document.addEventListener('scroll',e=>{const w=e.target;if(!w||w.id!=='whl')return;cancelAnimationFrame(wRaf);wRaf=requestAnimationFrame(()=>{wheelPaint(w);if(Date.now()-wProg<200)return;
+  const i=wheelIdx(w);if(i!==wLast){wLast=i;const c=WCFG[w.dataset.k];wheelSet(c.min+i*c.st);hap('sel')}})},true);
+function stepOnce(b){const m=$('mval');const k=$('sheet').dataset.key;const cfg=WCFG[k];if(!m||!cfg)return;const v=Math.max(cfg.min,Math.min(cfg.max*2,Math.round(((num(String(m.value).replace(',','.'))??cfg.q[1])+Number(b.dataset.step))*10)/10));wheelSet(v);wheelTo(v);hap('sel')}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-step]');if(!b)return;e.preventDefault();stepOnce(b);let n=0;clearTimeout(wHold);
+  const tick=()=>{stepOnce(b);n++;wHold=setTimeout(tick,n>12?40:n>5?70:110)};wHold=setTimeout(tick,380)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(wHold);wHold=null},true));
 function closeFlatSheet(id){sheet('Закрити '+esc(id),`<div class="form"><p class="small muted" style="margin:0">Квартира зникне з активних, але залишиться в таблиці й історії.</p><div class="opts">${D.settings.statuses.filter(s=>!s.active||s.group==='Резерв').map(s=>`<button class="opt" data-setst="${esc(s.name)}" data-id="${esc(id)}"><span class="st ${gcls(s.active?s.group:'Закриті')}">${esc(s.name)}</span></button>`).join('')}</div></div>`)}
 
 /* ---------- onboarding: a short tour over the real interface; changes nothing in the data ---------- */
 const TOUR=[
-  {t:'Home Search PT',p:'Ваш спільний простір для пошуку нового дому в Португалії. Коротка екскурсія — менше хвилини.',welcome:1},
+  {t:'Home Search PT',p:'Ваш простір для системного і швидкого пошуку дому в Португалії. Коротка екскурсія — менше хвилини.',welcome:1},
   {v:'overview',sel:'.stats',t:'Огляд',p:'Найближчий перегляд, активні квартири, Backlog, Резерв і ті, де чекаємо відповідь. Натисніть на лічильник — відкриється потрібний список.'},
   {v:'flats',sel:'.tools',t:'Квартири',p:'Пошук, фільтри, список або Kanban. На телефоні статус змінює кнопка «Статус», на компʼютері — перетягування.'},
   {v:'flats',sel:'.tools [data-act=add],.rail [data-act=add]',t:'Додати квартиру',p:'Посилання і, за бажанням, фото. Ціну, площу й тип заповнимо самі; якщо сайт закритий — швидко заповните вручну. У Telegram можна просто надіслати посилання боту.'},
   {det:1,sel:'.dwork',t:'Картка квартири',p:'Статус, пріоритет, відповідальний, наступна дія і перегляд — одразу на першому екрані. Натисніть на будь-який параметр, щоб змінити його.'},
   {det:1,sel:'.drate',t:'Наші оцінки',p:'Роман і Анастасія ставлять зірки; поруч — скільки основних даних уже відомо. Рішення приймаємо ми, а не формула. Оля залишає коментарі й результати переглядів.'},
-  {v:'viewings',sel:'#tabbar,#rail',t:'Перегляди та задачі',p:'Майбутні й минулі перегляди, мої задачі і задачі команди. Задача виконується одним дотиком. Повторити екскурсію можна в профілі.'}];
+  {v:'viewings',sel:'.tabbar [data-view=viewings],.tabbar [data-view=tasks],.rail [data-view=viewings],.rail [data-view=tasks]',all:1,t:'Перегляди та задачі',p:'Майбутні й минулі перегляди, мої задачі і задачі команди. Задача виконується одним дотиком. Повторити екскурсію можна в профілі.'}];
 let tourI=-1;const TK='hspt-tour-'+UID;
 const vis=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0};
 function tourStart(){if(!D)return;tourI=0;closeSheet();tourShow()}
 function tourEnd(){const el=$('tour');if(el)el.remove();tourI=-1;closeDet();view='overview';saveUi();render();window.scrollTo(0,0);
   try{localStorage.setItem(TK,'1')}catch(e){}try{TG&&TG.CloudStorage&&TG.CloudStorage.setItem('tour_v1','1')}catch(e){}}
 function tourShow(){const s=TOUR[tourI];let el=$('tour');if(!el){el=document.createElement('div');el.id='tour';el.className='tour';document.body.appendChild(el)}
-  if(s.det){const fl=D.flats.find(inWork)||D.flats.find(isActive)||D.flats[0];if(fl&&openId!==fl.id){openDet(fl.id)}}
+  if(s.det){const fl=D.flats.find(inWork)||D.flats.find(isActive)||D.flats[0];if(fl&&openId!==fl.id){detail(fl.id)}}
   else{if(openId)closeDet();if(s.v&&view!==s.v){view=s.v;render()}window.scrollTo(0,0)}
-  setTimeout(()=>{let t=null;if(s.sel)t=[...document.querySelectorAll(s.sel)].find(vis)||null;
-    if(t)t.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});setTimeout(()=>tourPaint(t),t&&!RM?380:0)},s.det?(RM?0:360):60)}
-function tourPaint(t){const el=$('tour');if(!el||tourI<0)return;const s=TOUR[tourI],n=TOUR.length;const r=t?t.getBoundingClientRect():null,pad=8;
-  el.innerHTML=`<div class="hole ${r?'':'none'}" style="${r?`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`:'left:50%;top:50%;width:0;height:0'}"></div>
+  // the screen and the hint change in the same frame: jump-scroll the target, measure its final place, paint
+  let ts=s.sel?[...document.querySelectorAll(s.sel)].filter(vis):[];if(!s.all)ts=ts.slice(0,1);
+  if(ts[0]&&getComputedStyle(ts[0].closest('.tabbar,.rail')||document.body).position!=='fixed')ts[0].scrollIntoView({block:'center',behavior:'auto'});
+  tourPaint(ts)}
+function tourRect(ts){if(!ts||!ts.length)return null;const det=$('det');let dx=0;
+  if(det&&ts[0].closest('#det')){const m=new DOMMatrix(getComputedStyle(det).transform);dx=m.m41} // card still sliding in: use where it lands
+  const rs=ts.map(t=>t.getBoundingClientRect());const l=Math.min(...rs.map(r=>r.left))-dx,t=Math.min(...rs.map(r=>r.top)),r=Math.max(...rs.map(r=>r.right))-dx,b=Math.max(...rs.map(r=>r.bottom));
+  return {left:l,top:t,right:r,bottom:b,width:r-l,height:b-t}}
+function tourPaint(ts){const el=$('tour');if(!el||tourI<0)return;const s=TOUR[tourI],n=TOUR.length;const r=tourRect(ts),pad=8;
+  let hole=el.querySelector('.hole');if(!hole){hole=document.createElement('div');el.appendChild(hole)}
+  hole.className='hole '+(r?'':'none');hole.style.cssText=r?`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`:'left:50%;top:50%;width:0;height:0';
+  const old=el.querySelector('.tip');if(old)old.remove();el.insertAdjacentHTML('beforeend',`
   <div class="tip" role="dialog" aria-modal="true" aria-label="${esc(s.t)}">${s.welcome?`<div class="welcome">${LOGO(84)}</div>`:''}<div class="step">Крок ${tourI+1} із ${n}</div><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p>
   <div class="dots">${TOUR.map((x,i)=>`<i class="${i===tourI?'on':''}"></i>`).join('')}</div>
-  <div class="nav"><button class="skip" data-tour="skip">Пропустити</button><span class="sp"></span>${tourI?'<button class="btn sm" data-tour="back">Назад</button>':''}<button class="btn sm pri" data-tour="next">${tourI===n-1?'Готово':'Далі →'}</button></div></div>`;
+  <div class="nav"><button class="skip" data-tour="skip">Пропустити</button><span class="sp"></span>${tourI?'<button class="btn sm" data-tour="back">Назад</button>':''}<button class="btn sm pri" data-tour="next">${tourI===n-1?'Готово':'Далі →'}</button></div></div>`);
   const tip=el.querySelector('.tip');const h=tip.offsetHeight,vh=innerHeight;let top;
   if(!r)top=Math.max(24,(vh-h)/2);else if(r.bottom+pad+14+h<vh-12)top=r.bottom+pad+14;else if(r.top-pad-14-h>12)top=r.top-pad-14-h;else top=Math.max(12,vh-h-16);
   tip.style.top=top+'px';const b=tip.querySelector('[data-tour=next]');if(b)b.focus({preventScroll:true})}
@@ -884,9 +907,9 @@ document.addEventListener('click',async e=>{
   if(tourI>=0){if(x=c('[data-tour]')){const a=x.dataset.tour;hap('sel');if(a==='skip')tourEnd();else if(a==='back'){tourI=Math.max(0,tourI-1);tourShow()}else if(tourI>=TOUR.length-1)tourEnd();else{tourI++;tourShow()}}return}
   if(x=c('[data-tri]')){if(!openId)return;const k=x.dataset.tri,v=x.dataset.v;const f=F(openId);hap('sel');change(openId,k,String(f[k]??'')===v&&v!=='Невідомо'?'Невідомо':v,LVL2.flatMap(g=>g[1]).find(r=>r[0]===k)?.[1]||D.labels[k]);return}
   if(x=c('[data-owner]')){if(!openId)return;hap('sel');const v=x.dataset.owner;change(openId,'owner',F(openId).owner===v?'':v,'Відповідальний');return}
-  if(x=c('[data-step]')){const m=$('mval');const k=$('sheet').dataset.key;const cfg=WCFG[k];const v=Math.max(cfg.min,Math.min(cfg.max*2,(num(String(m.value).replace(',','.'))??cfg.q[1])+Number(x.dataset.step)));m.value=String(v).replace('.',',');wheelTo(v);hap('sel');return}
-  if(x=c('[data-qv]')){const m=$('mval');m.value=x.dataset.qv;wheelTo(Number(m.value));document.querySelectorAll('[data-qv]').forEach(b=>b.classList.toggle('on',b===x));hap('sel');return}
-  if(x=c('[data-wv]')){const m=$('mval');m.value=x.dataset.wv;wheelTo(Number(m.value));return}
+  if(c('[data-step]'))return; // handled on pointerdown (press and hold repeats)
+  if(x=c('[data-qv]')){wheelSet(Number(x.dataset.qv));wheelTo(Number(x.dataset.qv));hap('sel');return}
+  if(x=c('[data-wv]')){const w=$('whl');const i=[...w.querySelectorAll('[data-wv]')].indexOf(x);w.scrollTo({top:i*WH,behavior:RM?'auto':'smooth'});return}
   if(x=c('[data-view]')){e.preventDefault();view=x.dataset.view;saveUi();closeSheet();closeDet();render();window.scrollTo(0,0);return}
   if(x=c('[data-go]')){if(x.dataset.grp){flt.grp=x.dataset.grp;mode='list'}view=x.dataset.go;saveUi();render();window.scrollTo(0,0);return}
   if(x=c('[data-mode]')){mode=x.dataset.mode;saveUi();render();return}
@@ -933,7 +956,7 @@ document.addEventListener('click',async e=>{
     const setSt=$('vs').checked;closeSheet();await change(id,'viewAt',t,'Перегляд '+id);const f=F(id);const vs=D.settings.statuses.find(s=>s.group==='Перегляди');
     if(setSt&&f&&vs&&stageIdx(f)>=0&&stageIdx(f)<D.settings.statuses.indexOf(vs))change(id,'status',vs.name,'Статус '+id,true);return}
   if(c('#vdel')){const id=openId||$('sheet').dataset.vid;closeSheet();change(id,'viewAt','','Перегляд '+id);return}
-  if(x=c('[data-open]')){if(c('input,select,textarea'))return;if(sheetOn())closeSheet();openDet(x.dataset.open);return}
+  if(x=c('[data-open]')){if(c('input,select,textarea'))return;if(sheetOn())closeSheet();hap('light');const id=x.dataset.open;requestAnimationFrame(()=>openDet(id));return}
 });
 async function addFlat(){const u=$('murl').value.trim();if(!/^https?:\/\/\S+$/i.test(u)){$('merr').textContent='Вставте повне посилання, що починається з https://';$('murl').focus();return}
   const b=$('mgo');b.disabled=true;b.textContent='Додаю…';
